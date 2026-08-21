@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | Academic Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header card">
+            <div class="app-header-left">
+                <p class="eyebrow">Academic Portal</p>
+                <h1><a href="index.html">Student Result Portal</a></h1>
+            </div>
+            <div class="app-header-actions">
+                <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle Theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="login-container">
+            <main class="login-card card">
+                <div class="login-header">
+                    <h2>Student Portal Access</h2>
+                    <p>Enter your unique roll number to retrieve your performance reports card.</p>
+                </div>
+
+                <div id="error-alert" class="alert-banner">
+                    <!-- Error text injected here -->
+                </div>
+
+                <form id="student-login-form" class="login-form">
+                    <div class="input-group">
+                        <label for="student-roll-input">Roll Number</label>
+                        <input id="student-roll-input" type="text" placeholder="e.g. 1001" required autofocus autocomplete="off" />
+                    </div>
+                    <button type="submit" class="primary-btn">Access Report Card</button>
+                </form>
+
+                <div class="login-footer">
+                    <a href="index.html" class="back-link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back to Landing Page
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

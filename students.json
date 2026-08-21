@@ -1,0 +1,187 @@
+[
+  {
+    "roll": "1001",
+    "name": "Aanya Sharma",
+    "grade": "10",
+    "section": "A",
+    "exam": "Midterm",
+    "session": "2025-2026",
+    "attendance": "96%",
+    "remarks": "Excellent participation and steady improvement.",
+    "subjects": [
+      {
+        "name": "Mathematics",
+        "max": 100,
+        "obtained": 96
+      },
+      {
+        "name": "English",
+        "max": 100,
+        "obtained": 88
+      },
+      {
+        "name": "Science",
+        "max": 100,
+        "obtained": 92
+      },
+      {
+        "name": "History",
+        "max": 100,
+        "obtained": 90
+      },
+      {
+        "name": "Computer Science",
+        "max": 100,
+        "obtained": 98
+      }
+    ]
+  },
+  {
+    "roll": "1005",
+    "name": "Rohan Verma",
+    "grade": "11",
+    "section": "B",
+    "exam": "Final Exam",
+    "session": "2025-2026",
+    "attendance": "91%",
+    "remarks": "Strong conceptual understanding with room to improve consistency.",
+    "subjects": [
+      {
+        "name": "Physics",
+        "max": 100,
+        "obtained": 84
+      },
+      {
+        "name": "Chemistry",
+        "max": 100,
+        "obtained": 79
+      },
+      {
+        "name": "Mathematics",
+        "max": 100,
+        "obtained": 88
+      },
+      {
+        "name": "English",
+        "max": 100,
+        "obtained": 85
+      },
+      {
+        "name": "Physical Education",
+        "max": 50,
+        "obtained": 46
+      }
+    ]
+  },
+  {
+    "roll": "1010",
+    "name": "Meera Joshi",
+    "grade": "12",
+    "section": "C",
+    "exam": "Semester Review",
+    "session": "2025-2026",
+    "attendance": "98%",
+    "remarks": "Outstanding performance across subjects.",
+    "subjects": [
+      {
+        "name": "Biology",
+        "max": 100,
+        "obtained": 93
+      },
+      {
+        "name": "Chemistry",
+        "max": 100,
+        "obtained": 95
+      },
+      {
+        "name": "Mathematics",
+        "max": 100,
+        "obtained": 91
+      },
+      {
+        "name": "English",
+        "max": 100,
+        "obtained": 90
+      },
+      {
+        "name": "Economics",
+        "max": 100,
+        "obtained": 94
+      }
+    ]
+  },
+  {
+    "roll": "1022",
+    "name": "Harshita Patel",
+    "grade": "10",
+    "section": "C",
+    "exam": "Midterm",
+    "session": "2025-2026",
+    "attendance": "89%",
+    "remarks": "Good effort, focus on time management during exams.",
+    "subjects": [
+      {
+        "name": "Mathematics",
+        "max": 100,
+        "obtained": 72
+      },
+      {
+        "name": "English",
+        "max": 100,
+        "obtained": 78
+      },
+      {
+        "name": "Science",
+        "max": 100,
+        "obtained": 75
+      },
+      {
+        "name": "Geography",
+        "max": 100,
+        "obtained": 80
+      },
+      {
+        "name": "Art",
+        "max": 50,
+        "obtained": 42
+      }
+    ]
+  },
+  {
+    "roll": "1030",
+    "name": "Test User",
+    "grade": "10",
+    "section": "B",
+    "exam": "Midterm",
+    "session": "2025-2026",
+    "attendance": "95%",
+    "remarks": "Great job!",
+    "subjects": [
+      {
+        "name": "Mathematics",
+        "max": 100,
+        "obtained": 90
+      },
+      {
+        "name": "English",
+        "max": 100,
+        "obtained": 90
+      },
+      {
+        "name": "Science",
+        "max": 100,
+        "obtained": 90
+      },
+      {
+        "name": "Social Studies",
+        "max": 100,
+        "obtained": 90
+      },
+      {
+        "name": "Hindi",
+        "max": 100,
+        "obtained": 90
+      }
+    ]
+  }
+]

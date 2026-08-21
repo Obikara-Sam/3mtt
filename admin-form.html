@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Student Record | Academic Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header card">
+            <div class="app-header-left">
+                <p class="eyebrow">Academic Control Panel</p>
+                <h1 id="page-action-title">Manage Student Record</h1>
+            </div>
+            <div class="app-header-actions">
+                <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="back-btn" class="secondary-btn" type="button">Back to Dashboard</button>
+            </div>
+        </header>
+
+        <main class="form-panel card">
+            <div class="form-header-heading">
+                <h2 id="form-title">Add New Student Record</h2>
+                <p>Input metadata parameters and subject scores. Roll numbers must be globally unique.</p>
+            </div>
+
+            <form id="student-form" class="admin-form-container">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="form-roll">Roll Number</label>
+                        <input id="form-roll" type="text" placeholder="e.g. 1025" required autocomplete="off" />
+                    </div>
+                    <div class="input-group">
+                        <label for="form-name">Full Name</label>
+                        <input id="form-name" type="text" placeholder="e.g. Priyan Singh" required autocomplete="off" />
+                    </div>
+                    <div class="input-group">
+                        <label for="form-grade">Class / Grade</label>
+                        <select id="form-grade" required>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="form-section">Section</label>
+                        <input id="form-section" type="text" placeholder="e.g. A" maxlength="1" required autocomplete="off" />
+                    </div>
+                    <div class="input-group">
+                        <label for="form-exam">Exam Type</label>
+                        <input id="form-exam" type="text" placeholder="e.g. Midterm" required autocomplete="off" />
+                    </div>
+                    <div class="input-group">
+                        <label for="form-session">Session</label>
+                        <input id="form-session" type="text" placeholder="e.g. 2025-2026" required autocomplete="off" />
+                    </div>
+                    <div class="input-group">
+                        <label for="form-attendance">Attendance (%)</label>
+                        <input id="form-attendance" type="number" min="0" max="100" placeholder="e.g. 95" required autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="input-group remarks-group">
+                    <label for="form-remarks">Teacher Remarks</label>
+                    <textarea id="form-remarks" placeholder="Provide qualitative teacher feedback..."></textarea>
+                </div>
+
+                <div class="subjects-header-panel">
+                    <h3>Subject Scores</h3>
+                    <button id="add-subject-row-btn" type="button" class="secondary-btn">+ Add Subject</button>
+                </div>
+                
+                <div id="form-subjects-container" class="form-subjects-container">
+                    <!-- Injected dynamically via admin-form.js -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="cancel-form-btn">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Student Record</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/admin-form.js"></script>
+</body>
+</html>

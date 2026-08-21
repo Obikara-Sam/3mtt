@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Dashboard | Academic Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header card">
+            <div class="app-header-left">
+                <p class="eyebrow">Student Dashboard</p>
+                <h1 id="welcome-message">Loading Performance...</h1>
+            </div>
+            <div class="app-header-actions">
+                <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="logout-btn" class="secondary-btn" type="button">Logout</button>
+            </div>
+        </header>
+
+        <main id="result-container" class="result-container">
+            <!-- Dynamically populated report card -->
+            <div class="card" style="text-align: center; padding: 40px;">
+                <p>Loading report card from academic servers...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- STUDENT REPORT TEMPLATE -->
+    <template id="student-result-template">
+        <div class="student-result card">
+            <div class="result-header">
+                <div>
+                    <p class="eyebrow">Student Performance</p>
+                    <h2 id="student-name"></h2>
+                    <p id="student-meta"></p>
+                </div>
+                <div class="status-box" id="student-status"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span>Total Marks</span>
+                    <strong id="total-marks"></strong>
+                </div>
+                <div class="stat-item">
+                    <span>Percentage</span>
+                    <strong id="percentage"></strong>
+                </div>
+                <div class="stat-item">
+                    <span>Grade</span>
+                    <strong id="grade"></strong>
+                </div>
+                <div class="stat-item">
+                    <span>Attendance</span>
+                    <strong id="attendance"></strong>
+                </div>
+            </div>
+
+            <div class="report-sections">
+                <div class="subject-table card">
+                    <div class="section-heading">
+                        <h3>Subject-wise Performance</h3>
+                        <span>Detailed scores and percentage by subject</span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Max</th>
+                                <th>Obtained</th>
+                                <th>Score %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subject-rows"></tbody>
+                    </table>
+                </div>
+
+                <div class="summary-panel card">
+                    <div class="section-heading">
+                        <h3>Evaluation Summary</h3>
+                        <span>Key exam details and teacher feedback</span>
+                    </div>
+                    <div class="summary-block">
+                        <span>Exam Type</span>
+                        <strong id="exam-type"></strong>
+                    </div>
+                    <div class="summary-block">
+                        <span>Session</span>
+                        <strong id="session"></strong>
+                    </div>
+                    <div class="summary-block">
+                        <span>Teacher Comments</span>
+                        <strong id="remarks"></strong>
+                    </div>
+                    <div class="summary-block progress-block">
+                        <span>Overall Progress</span>
+                        <div class="progress-bar"><div id="progress-fill"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-footer">
+                <button id="print-btn" type="button" class="primary-btn">Print Report</button>
+                <button id="export-btn" type="button" class="secondary-btn">Export Report (JSON)</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/student-dashboard.js"></script>
+</body>
+</html>

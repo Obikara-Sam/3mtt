@@ -1,0 +1,120 @@
+/* Admin Form elements */
+.form-panel {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-header-heading {
+  margin-bottom: 24px;
+}
+
+.form-header-heading h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.form-header-heading p {
+  margin: 6px 0 0 0;
+  color: var(--muted);
+}
+
+.admin-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.remarks-group {
+  grid-column: span 2;
+}
+
+.remarks-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Dynamic subjects block */
+.subjects-header-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 8px;
+}
+
+.subjects-header-panel h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.form-subjects-container {
+  display: grid;
+  gap: 12px;
+}
+
+.subject-form-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1.2fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.remove-subject-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--danger);
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.remove-subject-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--danger);
+  transform: scale(1.05);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  margin-top: 12px;
+}
+
+@media (max-width: 720px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .remarks-group {
+    grid-column: span 1;
+  }
+  
+  .subject-form-row {
+    grid-template-columns: 1.5fr 0.8fr 1fr auto;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions button {
+    width: 100%;
+  }
+}

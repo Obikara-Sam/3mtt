@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Portal | Student Result Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header card">
+            <div class="app-header-left">
+                <p class="eyebrow">Academic Portal</p>
+                <h1><a href="index.html">Student Result Portal</a></h1>
+            </div>
+            <div class="app-header-actions">
+                <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="landing-container">
+            <section class="landing-hero card">
+                <p class="eyebrow">Institutions Academic Dashboard</p>
+                <h1>Track Performance, Manage Results</h1>
+                <p>Welcome to the Student Result Management Portal. Select your portal entry below to access detailed report cards, cohort analytics, or manage academic records.</p>
+                
+                <div class="landing-ctas">
+                    <a href="student-login.html" class="primary-btn landing-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Student Portal
+                    </a>
+                    <a href="admin-login.html" class="secondary-btn landing-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        Login as Admin
+                    </a>
+                </div>
+            </section>
+
+            <section class="landing-features">
+                <div class="feature-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <h3>Cohort Analytics</h3>
+                    <p>Visualise academic distributions and class averages instantly through interactive Chart.js widgets.</p>
+                </div>
+                <div class="feature-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <h3>JSON Storage & Exports</h3>
+                    <p>Keep data robust and portable using a JSON flat-file database, supporting exports to client downloads.</p>
+                </div>
+                <div class="feature-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <h3>Admin Management</h3>
+                    <p>Create, update, or remove student portfolios, attendance, and remarks securely from a separate dash.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Script assets -->
+    <script src="js/theme.js"></script>
+    <script>
+        // Init theme switches
+        window.ThemeManager.init();
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const sun = themeBtn.querySelector('.sun-icon');
+        const moon = themeBtn.querySelector('.moon-icon');
+        
+        const syncIcons = (theme) => {
+            if (theme === 'dark') {
+                sun.style.display = 'none';
+                moon.style.display = 'block';
+            } else {
+                sun.style.display = 'block';
+                moon.style.display = 'none';
+            }
+        };
+        
+        syncIcons(window.ThemeManager.getCurrentTheme());
+        window.ThemeManager.onChange(syncIcons);
+        themeBtn.addEventListener('click', () => window.ThemeManager.toggle());
+    </script>
+</body>
+</html>

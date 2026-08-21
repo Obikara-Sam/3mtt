@@ -1,0 +1,271 @@
+/* Common dashboard items for student & admin */
+.dashboard-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.overview-card {
+  display: grid;
+  gap: 16px;
+}
+
+.overview-card.overview-highlight {
+  background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 100%);
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-heading span {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.card-heading strong {
+  font-size: 2rem;
+  color: var(--text);
+}
+
+.overview-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Individual report designs */
+.student-result {
+  display: grid;
+  gap: 28px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.result-header h2 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+}
+
+.result-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status-box {
+  min-width: 160px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.status-box.passed {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--success);
+}
+
+.status-box.failed {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-item {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.stat-item span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.stat-item strong {
+  font-size: 1.55rem;
+}
+
+.report-sections {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.subject-table,
+.summary-panel {
+  padding: 24px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.subject-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+.subject-table th,
+.subject-table td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.subject-table th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.subject-table tr:last-child td {
+  border-bottom: none;
+}
+
+.summary-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.summary-block {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-soft);
+}
+
+.summary-block span {
+  color: var(--muted);
+}
+
+.summary-block strong {
+  font-size: 1rem;
+}
+
+.progress-block {
+  gap: 12px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.progress-bar div {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+  transition: width 0.4s ease;
+}
+
+.result-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.attendance-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.attendance-badge.good {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--success);
+}
+
+.attendance-badge.warning {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--warning);
+}
+
+@media (max-width: 1080px) {
+  .overview-grid,
+  .report-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .result-header,
+  .result-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Print layout optimizations */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .app-header,
+  .result-footer,
+  #toast-container {
+    display: none !important;
+  }
+  .app-shell {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  .card,
+  .stat-item,
+  .summary-block {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    background: transparent !important;
+  }
+}

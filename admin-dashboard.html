@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Academic Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header card">
+            <div class="app-header-left">
+                <p class="eyebrow">Academic Control Panel</p>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <div class="app-header-actions">
+                <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="logout-btn" class="secondary-btn" type="button">Logout</button>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Metrics block -->
+            <section class="overview-grid">
+                <article class="overview-card card">
+                    <div class="card-heading">
+                        <span>Managed Students</span>
+                        <strong id="admin-total-records">0</strong>
+                    </div>
+                    <p class="overview-copy">Total student records currently in the database.</p>
+                </article>
+                <article class="overview-card card">
+                    <div class="card-heading">
+                        <span>Cohort Average</span>
+                        <strong id="admin-average-score">0.00%</strong>
+                    </div>
+                    <p class="overview-copy">Average score percentage computed across all classes and subjects.</p>
+                </article>
+                <article class="overview-card card overview-highlight">
+                    <div class="card-heading">
+                        <span>Top Performer</span>
+                        <strong id="admin-top-student">--</strong>
+                    </div>
+                    <p class="overview-copy">Highest achieving student record in the cohort database.</p>
+                </article>
+            </section>
+
+            <!-- Analytics block -->
+            <section class="analytics-grid">
+                <div class="chart-card card">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Subject Performance Averages</h3>
+                            <span>Cohort averages across registered academic subjects</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="subjectChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card card">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Grade Distribution</h3>
+                            <span>Overview of student academic grades breakdown</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="gradeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student records table block -->
+            <section class="db-panel card">
+                <div class="table-panel-heading">
+                    <div>
+                        <h2>Student Records Database</h2>
+                        <p>Manage existing records, create new student portfolios, or modify grades and attendance details.</p>
+                    </div>
+                    <button id="add-student-btn" class="primary-btn" type="button">Add Student Record</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="db-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Name</th>
+                                <th>Class & Section</th>
+                                <th>Subjects</th>
+                                <th>Percentage (Grade)</th>
+                                <th>Attendance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-students-rows">
+                            <tr>
+                                <td colspan="7" class="empty-table">Loading student database records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>
