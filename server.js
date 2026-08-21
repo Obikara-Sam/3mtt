@@ -13,6 +13,15 @@ app.use(express.json());
 // Serve static frontend files from workspace root
 app.use(express.static(__dirname));
 
+// Serve the main index page (resolving potential case-sensitivity issues with Index.html on Render)
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'Index.html'));
+});
+
+app.get('/index.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'Index.html'));
+});
+
 // Helper functions for Database operations
 async function readDatabase() {
   try {
